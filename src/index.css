@@ -1,0 +1,318 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light dark;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Dark Mode (Default) */
+  --bg-canvas: #090D16;
+  --bg-surface: #0F1523;
+  --bg-elevated: #171F30;
+  --bg-code: #070A12;
+  --bg-header: rgba(9, 13, 22, 0.88);
+
+  --border-subtle: #1E293B;
+  --border-strong: #64748B;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --accent: #22C55E;
+  --accent-hover: #4ADE80;
+  --accent-soft: rgba(34, 197, 94, 0.14);
+  --text-on-accent: #090D16;
+
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --success: #4ADE80;
+  --warning: #FBBF24;
+
+  /* Syntax Highlighting Tokens (Dark) */
+  --syntax-keyword: #C084FC;
+  --syntax-string: #4ADE80;
+  --syntax-comment: #94A3B8;
+  --syntax-number: #FB923C;
+  --syntax-flag: #FBBF24;
+  --syntax-command: #38BDF8;
+
+  /* Language Badge Tokens (Dark) */
+  --lang-git-text: #FB923C;
+  --lang-git-bg: rgba(251, 146, 60, 0.12);
+  --lang-git-border: rgba(251, 146, 60, 0.25);
+
+  --lang-docker-text: #38BDF8;
+  --lang-docker-bg: rgba(56, 189, 248, 0.12);
+  --lang-docker-border: rgba(56, 189, 248, 0.25);
+
+  --lang-bash-text: #4ADE80;
+  --lang-bash-bg: rgba(74, 222, 128, 0.12);
+  --lang-bash-border: rgba(74, 222, 128, 0.25);
+
+  --lang-javascript-text: #FACC15;
+  --lang-javascript-bg: rgba(250, 204, 21, 0.12);
+  --lang-javascript-border: rgba(250, 204, 21, 0.25);
+
+  --lang-typescript-text: #60A5FA;
+  --lang-typescript-bg: rgba(96, 165, 250, 0.12);
+  --lang-typescript-border: rgba(96, 165, 250, 0.25);
+
+  --lang-python-text: #2DD4BF;
+  --lang-python-bg: rgba(45, 212, 191, 0.12);
+  --lang-python-border: rgba(45, 212, 191, 0.25);
+
+  --lang-sql-text: #C084FC;
+  --lang-sql-bg: rgba(192, 132, 252, 0.12);
+  --lang-sql-border: rgba(192, 132, 252, 0.25);
+
+  --lang-css-text: #22D3EE;
+  --lang-css-bg: rgba(34, 211, 238, 0.12);
+  --lang-css-border: rgba(34, 211, 238, 0.25);
+
+  --lang-other-text: #CBD5E1;
+  --lang-other-bg: rgba(203, 213, 225, 0.12);
+  --lang-other-border: rgba(203, 213, 225, 0.25);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+:root.dark,
+:root[data-theme="dark"] {
+  --bg-canvas: #090D16;
+  --bg-surface: #0F1523;
+  --bg-elevated: #171F30;
+  --bg-code: #070A12;
+  --bg-header: rgba(9, 13, 22, 0.88);
+
+  --border-subtle: #1E293B;
+  --border-strong: #64748B;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --accent: #22C55E;
+  --accent-hover: #4ADE80;
+  --accent-soft: rgba(34, 197, 94, 0.14);
+  --text-on-accent: #090D16;
+
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --success: #4ADE80;
+  --warning: #FBBF24;
+
+  --syntax-keyword: #C084FC;
+  --syntax-string: #4ADE80;
+  --syntax-comment: #94A3B8;
+  --syntax-number: #FB923C;
+  --syntax-flag: #FBBF24;
+  --syntax-command: #38BDF8;
+
+  --lang-git-text: #FB923C;
+  --lang-git-bg: rgba(251, 146, 60, 0.12);
+  --lang-git-border: rgba(251, 146, 60, 0.25);
+  --lang-docker-text: #38BDF8;
+  --lang-docker-bg: rgba(56, 189, 248, 0.12);
+  --lang-docker-border: rgba(56, 189, 248, 0.25);
+  --lang-bash-text: #4ADE80;
+  --lang-bash-bg: rgba(74, 222, 128, 0.12);
+  --lang-bash-border: rgba(74, 222, 128, 0.25);
+  --lang-javascript-text: #FACC15;
+  --lang-javascript-bg: rgba(250, 204, 21, 0.12);
+  --lang-javascript-border: rgba(250, 204, 21, 0.25);
+  --lang-typescript-text: #60A5FA;
+  --lang-typescript-bg: rgba(96, 165, 250, 0.12);
+  --lang-typescript-border: rgba(96, 165, 250, 0.25);
+  --lang-python-text: #2DD4BF;
+  --lang-python-bg: rgba(45, 212, 191, 0.12);
+  --lang-python-border: rgba(45, 212, 191, 0.25);
+  --lang-sql-text: #C084FC;
+  --lang-sql-bg: rgba(192, 132, 252, 0.12);
+  --lang-sql-border: rgba(192, 132, 252, 0.25);
+  --lang-css-text: #22D3EE;
+  --lang-css-bg: rgba(34, 211, 238, 0.12);
+  --lang-css-border: rgba(34, 211, 238, 0.25);
+  --lang-other-text: #CBD5E1;
+  --lang-other-bg: rgba(203, 213, 225, 0.12);
+  --lang-other-border: rgba(203, 213, 225, 0.25);
+}
+
+:root[data-theme="light"],
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1F5F9;
+  --bg-code: #F1F5F9;
+  --bg-header: rgba(248, 250, 252, 0.9);
+
+  --border-subtle: #E2E8F0;
+  --border-strong: #64748B;
+
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  --accent: #15803D;
+  --accent-hover: #166534;
+  --accent-soft: rgba(21, 128, 61, 0.08);
+  --text-on-accent: #FFFFFF;
+
+  --danger: #B91C1C;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --success: #15803D;
+  --warning: #B45309;
+
+  /* Syntax Highlighting Tokens (Light) */
+  --syntax-keyword: #7E22CE;
+  --syntax-string: #15803D;
+  --syntax-comment: #475569;
+  --syntax-number: #C2410C;
+  --syntax-flag: #B45309;
+  --syntax-command: #0369A1;
+
+  /* Language Badge Tokens (Light) */
+  --lang-git-text: #9A3412;
+  --lang-git-bg: rgba(154, 52, 18, 0.08);
+  --lang-git-border: rgba(154, 52, 18, 0.25);
+
+  --lang-docker-text: #0369A1;
+  --lang-docker-bg: rgba(3, 105, 161, 0.08);
+  --lang-docker-border: rgba(3, 105, 161, 0.25);
+
+  --lang-bash-text: #166534;
+  --lang-bash-bg: rgba(22, 101, 52, 0.08);
+  --lang-bash-border: rgba(22, 101, 52, 0.25);
+
+  --lang-javascript-text: #854D0E;
+  --lang-javascript-bg: rgba(133, 77, 14, 0.08);
+  --lang-javascript-border: rgba(133, 77, 14, 0.25);
+
+  --lang-typescript-text: #1D4ED8;
+  --lang-typescript-bg: rgba(29, 78, 216, 0.08);
+  --lang-typescript-border: rgba(29, 78, 216, 0.25);
+
+  --lang-python-text: #0F766E;
+  --lang-python-bg: rgba(15, 118, 110, 0.08);
+  --lang-python-border: rgba(15, 118, 110, 0.25);
+
+  --lang-sql-text: #7E22CE;
+  --lang-sql-bg: rgba(126, 34, 206, 0.08);
+  --lang-sql-border: rgba(126, 34, 206, 0.25);
+
+  --lang-css-text: #0E7490;
+  --lang-css-bg: rgba(14, 116, 144, 0.08);
+  --lang-css-border: rgba(14, 116, 144, 0.25);
+
+  --lang-other-text: #334155;
+  --lang-other-bg: rgba(51, 65, 85, 0.08);
+  --lang-other-border: rgba(51, 65, 85, 0.25);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+
+  pre,
+  code {
+    font-variant-ligatures: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    scroll-margin-top: 80px;
+  }
+}
+
+/* Native <dialog> modal scroll-chaining and backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+:root[data-theme="light"] dialog::backdrop,
+:root:has(> head > meta[name="color-scheme"][content="light"]) dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+/* Popover top-layer toast container normalization */
+[popover]:is(:popover-open, .\:popover-open) {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+
+/* Subtle custom scrollbars for code wells and sidebar */
+.sv-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+.sv-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.sv-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sv-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+.sv-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
