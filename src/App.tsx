@@ -8,7 +8,7 @@ import { Toast } from './components/Toast';
 import { TopBar } from './components/TopBar';
 import { useSnippets } from './hooks/useSnippets';
 import { useTheme } from './hooks/useTheme';
-import type { Snippet, SnippetDraft, SortOption, ToastItem } from './types/snippet';
+import { SNIPPET_LANGUAGES, type Snippet, type SnippetDraft, type SortOption, type ToastItem } from './types/snippet';
 import { copyToClipboard } from './utils/clipboard';
 import { exportSnippetsToJson } from './utils/storage';
 
@@ -199,8 +199,13 @@ export function App() {
     return `${activeView} Snippets`;
   }, [activeView]);
 
-  const hasActiveFilters =
-    activeView !== 'all' || activeTag !== null || searchQuery.trim().length > 0;
+  const hasSearchOrTag = activeTag !== null || searchQuery.trim().length > 0;
+  const hasActiveFilters = activeView !== 'all' || hasSearchOrTag;
+
+  const mobileQuickLanguages = useMemo(
+    () => SNIPPET_LANGUAGES.filter((lang) => (languageCounts[lang] ?? 0) > 0),
+    [languageCounts],
+  );
 
   return (
     <div className="min-h-dvh flex bg-[var(--bg-canvas)] text-[var(--text-primary)]">
@@ -250,16 +255,69 @@ export function App() {
 
         <main
           id="main-content"
-          className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5"
+          className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5"
         >
+          {/* Mobile Quick Filter Pills (< 1024px) */}
+          <div
+            role="navigation"
+            aria-label="Filter cepat"
+            className="lg:hidden -mx-4 px-4 flex items-center gap-2 overflow-x-auto sv-scrollbar pb-1"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveView('all')}
+              aria-pressed={activeView === 'all'}
+              className={[
+                'min-h-[44px] px-3.5 rounded-[10px] text-xs font-semibold shrink-0 border transition-colors',
+                activeView === 'all'
+                  ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)] font-bold'
+                  : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]',
+              ].join(' ')}
+            >
+              Semua ({snippets.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveView('favorites')}
+              aria-pressed={activeView === 'favorites'}
+              className={[
+                'min-h-[44px] px-3.5 rounded-[10px] text-xs font-medium shrink-0 border transition-colors',
+                activeView === 'favorites'
+                  ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)] font-bold'
+                  : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]',
+              ].join(' ')}
+            >
+              Favorit ({favoriteCount})
+            </button>
+            {mobileQuickLanguages.map((lang) => {
+              const isLangActive = activeView === lang;
+              return (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={() => setActiveView(isLangActive ? 'all' : lang)}
+                  aria-pressed={isLangActive}
+                  className={[
+                    'min-h-[44px] px-3.5 rounded-[10px] text-xs font-medium shrink-0 border transition-colors',
+                    isLangActive
+                      ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)] font-bold'
+                      : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]',
+                  ].join(' ')}
+                >
+                  {lang}
+                </button>
+              );
+            })}
+          </div>
+
           {/* Context Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0">
-              <h1 className="text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)] text-balance">
-                {viewTitle}
+              <h1 className="text-xl font-bold tracking-[-0.02em] text-[var(--text-primary)] text-balance">
+                {hasSearchOrTag ? `Hasil Filter (${filteredSnippets.length})` : viewTitle}
               </h1>
-              <p className="text-sm text-[var(--text-muted)] tabular-nums mt-0.5">
-                Menampilkan {filteredSnippets.length} dari {snippets.length} snippet
+              <p className="text-[13px] text-[var(--text-muted)] tabular-nums mt-0.5">
+                Menampilkan {filteredSnippets.length} dari {snippets.length} snippet tersimpan secara lokal
               </p>
             </div>
 
@@ -275,7 +333,7 @@ export function App() {
                 value={sortBy}
                 onChange={(event) => setSortBy(event.target.value as SortOption)}
                 aria-label="Urutkan snippet"
-                className="min-h-[44px] sm:min-h-[38px] px-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] focus:border-[var(--accent)] text-sm text-[var(--text-primary)] transition-colors"
+                className="min-h-[44px] sm:min-h-[36px] px-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] focus:border-[var(--accent)] text-[13px] font-medium text-[var(--text-primary)] transition-colors"
               >
                 <option value="updated">Terbaru Diubah</option>
                 <option value="copied">Paling Sering Disalin</option>
@@ -288,18 +346,18 @@ export function App() {
           {hasActiveFilters ? (
             <div
               aria-label="Filter aktif"
-              className="flex flex-wrap items-center gap-2 py-1"
+              className="flex flex-wrap items-center gap-2"
             >
               {activeView !== 'all' ? (
                 <button
                   type="button"
                   onClick={() => setActiveView('all')}
-                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[32px] rounded-md bg-[var(--accent-soft)] border border-[var(--accent)] text-xs font-medium text-[var(--accent)] hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[28px] rounded-full bg-[var(--accent-soft)] border border-[var(--accent)] text-xs font-bold text-[var(--accent)] hover:opacity-90 transition-opacity"
                 >
                   <span>
                     Koleksi: {activeView === 'favorites' ? 'Favorit' : activeView}
                   </span>
-                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  <X className="w-3 h-3" aria-hidden="true" />
                 </button>
               ) : null}
 
@@ -307,10 +365,10 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setActiveTag(null)}
-                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[32px] rounded-md bg-[var(--accent-soft)] border border-[var(--accent)] font-mono text-xs font-medium text-[var(--accent)] hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[28px] rounded-full bg-[var(--accent-soft)] border border-[var(--accent)] font-mono text-xs font-bold text-[var(--accent)] hover:opacity-90 transition-opacity"
                 >
-                  <span>#{activeTag}</span>
-                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Tag: #{activeTag}</span>
+                  <X className="w-3 h-3" aria-hidden="true" />
                 </button>
               ) : null}
 
@@ -318,21 +376,21 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[32px] rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 min-h-[28px] rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
                 >
-                  <Search className="w-3 h-3" aria-hidden="true" />
-                  <span>&ldquo;{searchQuery.trim()}&rdquo;</span>
-                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Search className="w-3 h-3 text-[var(--text-muted)]" aria-hidden="true" />
+                  <span>Cari: &ldquo;{searchQuery.trim()}&rdquo;</span>
+                  <X className="w-3 h-3 text-[var(--text-muted)]" aria-hidden="true" />
                 </button>
               ) : null}
 
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 px-2 min-h-[32px] rounded-md text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+                className="inline-flex items-center gap-1 px-2 min-h-[28px] rounded-md text-xs font-bold text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                <span>Reset Filter</span>
+                <span>Reset semua</span>
               </button>
             </div>
           ) : null}

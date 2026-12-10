@@ -12,7 +12,7 @@ The following queries were executed against `ui-ux-pro-max-skill` (`scripts/sear
 - **Style:** **Dark Mode (OLED)** — high contrast, low light emission, eye-friendly for long coding sessions, low rendering cost (`drivers: none`), accessibility focus (`contrast-text-4.5`, `keyboard`, `visible-focus`, `reduced-motion`).
 - **Pattern:** Search-first developer documentation/tool layout — prominent search bar CTA, minimal color noise, category clarity, success green for confirmed actions.
 - **Colors Returned:** Deep slate canvas (`#0F172A`), elevated card (`#1B2336`), muted surface (`#272F42`), foreground (`#F8FAFC`), muted text (`#94A3B8`), border (`#475569`), destructive (`#EF4444`), and developer "run green" accent (`#22C55E` with `#0F172A` on-accent).
-- **Typography Returned:** `JetBrains Mono` paired with sans-serif UI text (`IBM Plex Sans` returned; adapted to `Inter` + `JetBrains Mono` per project specification).
+- **Typography Returned:** `IBM Plex Sans` paired with `JetBrains Mono` (`IBM Plex Sans` for UI labels, headings, and prose; `JetBrains Mono` for commands, code wells, shortcut badges, and tabular counters).
 - **Anti-Patterns Flagged:** Slow performance, emoji icons, missing focus rings, insufficient light-mode contrast.
 
 ### 1.2 `--domain ux`: `"keyboard shortcut search modal accessibility"`
@@ -24,7 +24,7 @@ The following queries were executed against `ui-ux-pro-max-skill` (`scripts/sear
 - **Developer Tool / IDE & API Developer Portal palettes:** Dark slate/obsidian backgrounds (`#020617`–`#0F172A`) paired with layered surfaces (`#0E1223` / `#1B2336`), crisp `#F8FAFC` primary ink, `#94A3B8` muted ink, `#22C55E` emerald/run-green primary accent (with dark `#0F172A` foreground on solid fills), and `#EF4444` destructive red.
 
 ### 1.4 `--domain typography`: `"monospace technical developer"`
-- **Terminal CLI Monospace & Developer Mono:** `JetBrains Mono` (`400`, `500`, `600`) for code blocks, CLI flags, keyboard shortcuts (`<kbd>`), and technical identifiers; paired with clean geometric/neo-grotesque sans-serif (`Inter`) for UI labels, descriptions, and modal forms so prose remains fast to scan.
+- **Terminal CLI Monospace & Developer Mono:** `JetBrains Mono` (`400`, `500`, `600`, `700`) for code blocks, CLI flags, keyboard shortcuts (`<kbd>`), and technical identifiers; paired with crisp technical sans-serif (`IBM Plex Sans`, `400`, `500`, `600`, `700`) for UI labels, descriptions, and modal forms so prose remains fast to scan.
 
 ### 1.5 `--stack react`: `"react tailwind component state"`
 - **State (`useState`):** Keep local UI/form state with standard React hooks (`useState`) rather than external state bloat.
@@ -63,7 +63,7 @@ All components must reference semantic CSS custom properties—never raw hex val
   --bg-code: #070A12;         /* Recessed code block well */
 
   --border-subtle: #1E293B;   /* Hairline card, sidebar, and code dividers */
-  --border-strong: #64748B;   /* Input borders, interactive outlines, focusable borders */
+  --border-strong: #475569;   /* Input borders, interactive outlines, focusable borders */
 
   --text-primary: #F8FAFC;    /* Titles, primary copy, active nav labels */
   --text-secondary: #CBD5E1;  /* Descriptions, secondary labels, nav items */
@@ -71,7 +71,7 @@ All components must reference semantic CSS custom properties—never raw hex val
 
   --accent: #22C55E;          /* Primary CTA fill, active indicator, run-green highlight */
   --accent-hover: #4ADE80;    /* Hover state for primary CTA & accent links */
-  --accent-soft: rgba(34, 197, 94, 0.14); /* Active filter pill & subtle badge fill (~#122E2B) */
+  --accent-soft: #122E2B;     /* Active filter pill & subtle badge fill */
   --text-on-accent: #090D16;  /* Ink on solid --accent / --accent-hover buttons */
 
   --danger: #F87171;          /* Destructive text, error borders, delete hover */
@@ -97,7 +97,7 @@ All components must reference semantic CSS custom properties—never raw hex val
 
   --accent: #15803D;          /* Primary CTA fill, active indicator */
   --accent-hover: #166534;    /* Hover state for primary CTA */
-  --accent-soft: rgba(21, 128, 61, 0.08); /* Active filter pill fill (~#ECF5EF) */
+  --accent-soft: #ECF5EF;     /* Active filter pill fill */
   --text-on-accent: #FFFFFF;  /* Ink on solid --accent / --accent-hover buttons */
 
   --danger: #B91C1C;          /* Destructive text, error states */
@@ -158,9 +158,9 @@ Lightweight, regex/tokenizer-friendly syntax palette verified against `--bg-code
 ## 4. Typography Scale
 
 ### 4.1 Font Stack & Loading
-- **UI Sans (`--font-sans`):** `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`
+- **UI Sans (`--font-sans`):** `'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`
 - **Code & Technical Mono (`--font-mono`):** `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`
-- Load `Inter` (400, 500, 600, 700) and `JetBrains Mono` (400, 500, 600) with `display=swap` to avoid FOIT.
+- Load `IBM Plex Sans` (400, 500, 600, 700) and `JetBrains Mono` (400, 500, 600, 700) with `display=swap` to avoid FOIT.
 
 ### 4.2 Type Scale & Tabular Numbers
 
@@ -201,33 +201,32 @@ SnipVault uses a `4px`/`8px` spacing grid and `min-h-dvh` (never `100vh`) to beh
 
 ## 6. Component Blueprints & Visual Hierarchy
 
-### 6.1 Sidebar / Drawer (`264px` Desktop)
-- **Header:** SnipVault wordmark + crisp `Terminal` / `Code2` Lucide icon inside a subtle `32×32px` `--bg-elevated` container (`border: 1px solid var(--border-subtle)`).
-- **Primary Views:** `All Snippets` and `Favorites` (`Star` icon), each displaying right-aligned `tabular-nums` counts. Active item uses `--accent-soft` background, `--text-primary`, and a `2px` `--accent` left indicator bar (not a loud full-saturation gradient fill).
-- **Languages:** Scrollable list of `SNIPPET_LANGUAGES` that have snippets (or all 9), showing language dot/icon + name + `tabular-nums` count.
-- **Top Tags:** Compact wrapped flex row (`gap-1.5`) of `#tag` pills (`overflow-wrap: anywhere`, never shrinking labels). Clicking a tag toggles active tag filtering.
-- **Footer Utility Bar:**
-  - `Export JSON` & `Import JSON` secondary outline buttons.
-  - `Theme` toggle (`Sun` / `Moon` Lucide icon + explicit label `Dark` / `Light`).
+### 6.1 Sidebar / Drawer (`264px` Desktop / `304px` Mobile)
+- **Header:** SnipVault wordmark (`v1.0 • Local-First` subtitle) + crisp `Terminal` Lucide icon inside a solid `32×32px` `--accent` container (`--text-on-accent` foreground).
+- **Primary Views:** `Semua Snippet` and `Favorit` (`Star` icon), each displaying right-aligned `tabular-nums` counts. Active item uses `--accent-soft` background, `1px solid var(--accent)` border, `--accent` label, and a solid `--accent` pill badge for its counter.
+- **Languages:** Scrollable list of `SNIPPET_LANGUAGES` showing language dot + name + `tabular-nums` count.
+- **Top Tags:** Compact wrapped flex row (`gap-1.5`) of `#tag` pills (`overflow-wrap: anywhere`). Active tag switches to solid `--accent` fill with `--text-on-accent` text.
+- **Footer Utility Bar:** `Export` & `Import` outline buttons plus a subtle `Reset Data Contoh` button.
 
-### 6.2 Sticky Search & Action Header
-- **Left (Mobile/Tablet `< 1024px`):** `44×44px` drawer menu button (`Menu` icon, `aria-label="Open navigation"`).
-- **Center/Left:** Search input (`max-w-md`–`lg`) with `Search` icon, placeholder (`Search snippets, commands, tags...`), clear (`X`) button when non-empty, and right-aligned `<kbd>Ctrl K</kbd>` / `<kbd>⌘K</kbd>` hint pill (hidden on `< 640px` to preserve input space).
-- **Right:** Sort `<select>` (`Last Updated`, `Most Copied`, `Title A–Z`) + single primary CTA button (`+ New Snippet` in `--accent` with `--text-on-accent`).
+### 6.2 Sticky Search, Mobile Quick Filters & Action Header
+- **Left (Mobile/Tablet `< 1024px`):** `44×44px` boxed drawer menu button (`Menu` icon, `aria-label="Buka menu navigasi"`) + compact `28×28px` solid `--accent` brand emblem (`< 640px`).
+- **Search Input:** Sticky search input (`max-w-[460px]` on `sm+`, full-width second row on mobile `< 640px`) with `Search` icon, clear (`X`) button when non-empty, and `<kbd>Ctrl K</kbd>` hint pill on desktop.
+- **Right:** Theme toggle button (`Sun`/`Moon`, `36×36px` desktop / `44×44px` mobile) + single primary CTA button (`+ New Snippet` / `+ Baru` in `--accent` with `--text-on-accent`).
+- **Mobile Quick Filter Strip (`< 1024px`):** Horizontal scrollable row of `44px`-tall pills (`Semua`, `Favorit`, and active languages) directly above the workspace heading.
 
 ### 6.3 Snippet Card
-- **Container:** `bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-5 flex flex-col gap-3.5 transition-colors hover:border-[var(--border-strong)]`.
+- **Container:** `bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 sm:p-5 flex flex-col gap-3.5 transition-colors hover:border-[var(--border-strong)]` (upgrades to `border-[var(--accent)]` while in `Copied!` state).
 - **Header Row:**
-  - Left: Language badge pill + Title (`h3`, `15px–16px` semibold, max 2 lines or clean wrap).
-  - Right: Favorite toggle (`Star` icon, filled in `--warning` when active) + Edit (`Pencil`) + Delete (`Trash2`, hovers to `--danger`). On mobile, ensure >= `44×44px` hit areas with `>= 8px` gap.
-- **Description:** Optional 1–2 line summary (`14px`, `--text-secondary`), omitted cleanly when empty so cards don't show dead space.
-- **Code Block:**
-  - Recessed `--bg-code` container (`border: 1px solid var(--border-subtle)`, `rounded-lg`).
-  - Optional subtle top strip or floating top-right `Copy` button (`Copy` / `Check` icon + `"Copy"` / `"Copied"` label). Clicking **1-click Copy** copies raw code, increments `copyCount`, switches button state to `--success` (`Check` icon + `"Copied"`) for `2000ms`, and fires a confirmation toast.
-  - `<pre class="overflow-x-auto p-3.5 font-mono text-[13px] leading-[1.6] max-h-64 overflow-y-auto">` with syntax highlighting spans.
+  - Left: Language badge pill + `tabular-nums` copy counter (`N× disalin`) + formatted update date (`sm+`).
+  - Right: Boxed Favorite (`Star`, filled in `--warning` when active), Edit (`Pencil`), and Delete (`Trash2`) icon buttons (`32×32px` desktop, `44×44px` touch target on mobile).
+- **Title & Description:** Bold card title (`15px–16px`) + optional 1–2 line summary (`13px`, `--text-muted`), omitted cleanly when empty.
+- **Code Block:** Clean recessed `--bg-code` well (`border: 1px solid var(--border-subtle)`, `rounded-lg`) containing syntax-highlighted `<pre><code>` without a redundant inner toolbar.
 - **Footer Row:**
-  - Left: Clickable `#tag` chips (`12px` mono/sans, `--bg-elevated`, `--text-secondary`).
-  - Right: `tabular-nums` copy counter (`12px`, `--text-muted`, e.g., `14 copies`) + relative or formatted updated date.
+  - Left: Clickable `#tag` chips (`11px` mono, `--bg-elevated`, `--text-secondary`).
+  - Right: Prominent `Copy` CTA button (`36px` desktop, `44px` mobile) that flips to solid `--accent` (`Check` icon + `"Copied!"`) for `1500ms` upon click and triggers a top-layer confirmation toast.
+
+### 6.4 Snippet Modal (`Tambah / Edit Snippet`)
+- Supports compact 2-column rows on `sm+` (`Judul Snippet *` + `Bahasa / Kategori`, `Tags` + `Deskripsi Singkat`), full-width `Kode / Perintah *` monospace editor with `--accent` focus ring, and `Ctrl+Enter` / `Cmd+Enter` keyboard submission shortcut.
 
 ---
 

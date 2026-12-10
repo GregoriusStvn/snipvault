@@ -100,10 +100,10 @@ export function Sidebar({
 
   const navItemClass = (isActive: boolean) =>
     [
-      'relative w-full flex items-center justify-between px-3 min-h-[44px] lg:min-h-[38px] rounded-lg text-sm font-medium transition-colors text-left',
+      'relative w-full flex items-center justify-between px-3 min-h-[44px] lg:min-h-[38px] rounded-[10px] lg:rounded-lg text-sm transition-colors text-left border',
       isActive
-        ? 'bg-[var(--accent-soft)] text-[var(--text-primary)]'
-        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]',
+        ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)] font-semibold'
+        : 'border-transparent font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]',
     ].join(' ');
 
   return (
@@ -113,7 +113,7 @@ export function Sidebar({
         <div
           aria-hidden="true"
           onClick={onClose}
-          className="fixed inset-0 z-30 bg-slate-950/60 backdrop-blur-[2px] lg:hidden transition-opacity"
+          className="fixed inset-0 z-30 bg-[#050811]/75 backdrop-blur-[2px] lg:hidden transition-opacity"
         />
       ) : null}
 
@@ -121,23 +121,23 @@ export function Sidebar({
         id="sidebar-drawer"
         aria-label="Navigasi utama SnipVault"
         className={[
-          'fixed inset-y-0 left-0 z-40 w-[min(85vw,300px)] bg-[var(--bg-surface)] border-r border-[var(--border-subtle)] flex flex-col transition-transform duration-200 ease-out',
+          'fixed inset-y-0 left-0 z-40 w-[min(85vw,304px)] bg-[var(--bg-surface)] border-r border-[var(--border-subtle)] flex flex-col transition-transform duration-200 ease-out',
           'lg:static lg:z-0 lg:w-[264px] lg:shrink-0 lg:translate-x-0 lg:visible',
           isOpen ? 'translate-x-0 visible' : '-translate-x-full invisible lg:visible',
         ].join(' ')}
       >
         {/* Brand Header */}
-        <div className="flex items-center justify-between gap-2 px-4 py-3.5 border-b border-[var(--border-subtle)]">
+        <div className="flex items-center justify-between gap-2 px-4 py-3.5 border-b border-[var(--border-subtle)] min-h-[64px]">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent)] shrink-0">
-              <Terminal className="w-4 h-4" aria-hidden="true" strokeWidth={2} />
+            <div className="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center text-[var(--text-on-accent)] shrink-0">
+              <Terminal className="w-4 h-4" aria-hidden="true" strokeWidth={2.25} />
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-semibold tracking-tight text-[var(--text-primary)] truncate">
+              <p className="text-base font-bold leading-tight tracking-tight text-[var(--text-primary)] truncate">
                 SnipVault
               </p>
-              <p className="text-xs text-[var(--text-muted)] truncate">
-                Developer Snippet Vault
+              <p className="font-mono text-[11px] leading-tight text-[var(--text-muted)] truncate mt-0.5">
+                v1.0 &bull; Local-First
               </p>
             </div>
           </div>
@@ -147,7 +147,7 @@ export function Sidebar({
             type="button"
             onClick={onClose}
             aria-label="Tutup navigasi"
-            className="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] transition-colors"
+            className="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[10px] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -159,28 +159,28 @@ export function Sidebar({
           <section aria-labelledby="sidebar-collections-heading">
             <h2
               id="sidebar-collections-heading"
-              className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
+              className="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]"
             >
               Koleksi
             </h2>
-            <nav className="space-y-1">
+            <nav className="space-y-1.5">
               <button
                 type="button"
                 onClick={() => handleSelectView('all')}
                 aria-current={activeView === 'all' ? 'page' : undefined}
                 className={navItemClass(activeView === 'all')}
               >
-                {activeView === 'all' ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r bg-[var(--accent)]"
-                  />
-                ) : null}
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <Layers className="w-4 h-4 shrink-0" aria-hidden="true" strokeWidth={1.75} />
+                  <Layers className="w-4 h-4 shrink-0" aria-hidden="true" strokeWidth={1.9} />
                   <span className="truncate">Semua Snippet</span>
                 </span>
-                <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
+                <span
+                  className={
+                    activeView === 'all'
+                      ? 'px-2 py-0.5 rounded-full bg-[var(--accent)] text-[var(--text-on-accent)] font-mono text-[11px] font-bold tabular-nums'
+                      : 'font-mono text-xs tabular-nums text-[var(--text-muted)]'
+                  }
+                >
                   {totalCount}
                 </span>
               </button>
@@ -191,17 +191,17 @@ export function Sidebar({
                 aria-current={activeView === 'favorites' ? 'page' : undefined}
                 className={navItemClass(activeView === 'favorites')}
               >
-                {activeView === 'favorites' ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r bg-[var(--accent)]"
-                  />
-                ) : null}
                 <span className="flex items-center gap-2.5 min-w-0">
                   <Star className="w-4 h-4 shrink-0" aria-hidden="true" strokeWidth={1.75} />
                   <span className="truncate">Favorit</span>
                 </span>
-                <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
+                <span
+                  className={
+                    activeView === 'favorites'
+                      ? 'px-2 py-0.5 rounded-full bg-[var(--accent)] text-[var(--text-on-accent)] font-mono text-[11px] font-bold tabular-nums'
+                      : 'font-mono text-xs tabular-nums text-[var(--text-muted)]'
+                  }
+                >
                   {favoriteCount}
                 </span>
               </button>
@@ -212,7 +212,7 @@ export function Sidebar({
           <section aria-labelledby="sidebar-languages-heading">
             <h2
               id="sidebar-languages-heading"
-              className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
+              className="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]"
             >
               Bahasa &amp; Tools
             </h2>
@@ -230,21 +230,21 @@ export function Sidebar({
                     aria-pressed={isActive}
                     className={navItemClass(isActive)}
                   >
-                    {isActive ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r bg-[var(--accent)]"
-                      />
-                    ) : null}
                     <span className="flex items-center gap-2.5 min-w-0">
                       <span
                         aria-hidden="true"
-                        className="w-2.5 h-2.5 rounded-full shrink-0"
+                        className="w-2 h-2 rounded-full shrink-0"
                         style={{ backgroundColor: langStyle.textVar }}
                       />
                       <span className="truncate">{language}</span>
                     </span>
-                    <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
+                    <span
+                      className={
+                        isActive
+                          ? 'px-2 py-0.5 rounded-full bg-[var(--accent)] text-[var(--text-on-accent)] font-mono text-[11px] font-bold tabular-nums'
+                          : 'font-mono text-xs tabular-nums text-[var(--text-muted)]'
+                      }
+                    >
                       {count}
                     </span>
                   </button>
@@ -258,7 +258,7 @@ export function Sidebar({
             <div className="flex items-center justify-between px-3 mb-2">
               <h2
                 id="sidebar-tags-heading"
-                className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"
+                className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]"
               >
                 Tag Populer
               </h2>
@@ -269,7 +269,7 @@ export function Sidebar({
                     onResetFilters();
                     if (isOpen) onClose();
                   }}
-                  className="text-xs font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] min-h-[32px] px-1.5 rounded transition-colors"
+                  className="text-xs font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] min-h-[32px] px-1.5 rounded transition-colors"
                 >
                   Reset
                 </button>
@@ -289,9 +289,9 @@ export function Sidebar({
                       onClick={() => handleToggleTag(tag)}
                       aria-pressed={isTagActive}
                       className={[
-                        'inline-flex items-center px-2.5 py-1.5 min-h-[36px] lg:min-h-[28px] rounded-md font-mono text-xs transition-colors border',
+                        'inline-flex items-center px-2.5 py-1 min-h-[36px] lg:min-h-[28px] rounded-md font-mono text-[11.5px] transition-colors border',
                         isTagActive
-                          ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)] font-medium'
+                          ? 'bg-[var(--accent)] text-[var(--text-on-accent)] border-[var(--accent)] font-bold'
                           : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]',
                       ].join(' ')}
                     >
@@ -305,7 +305,7 @@ export function Sidebar({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-3 border-t border-[var(--border-subtle)] space-y-2">
+        <div className="p-3.5 border-t border-[var(--border-subtle)] space-y-2">
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -313,7 +313,7 @@ export function Sidebar({
                 onExport();
                 if (isOpen) onClose();
               }}
-              className="min-h-[44px] lg:min-h-[38px] px-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-primary)] inline-flex items-center justify-center gap-1.5 transition-colors"
+              className="min-h-[44px] lg:min-h-[36px] px-3 rounded-[10px] lg:rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] dark:bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-primary)] inline-flex items-center justify-center gap-1.5 transition-colors"
             >
               <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" strokeWidth={1.75} />
               <span>Export</span>
@@ -322,7 +322,7 @@ export function Sidebar({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="min-h-[44px] lg:min-h-[38px] px-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-primary)] inline-flex items-center justify-center gap-1.5 transition-colors"
+              className="min-h-[44px] lg:min-h-[36px] px-3 rounded-[10px] lg:rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] dark:bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-primary)] inline-flex items-center justify-center gap-1.5 transition-colors"
             >
               <Upload className="w-3.5 h-3.5 shrink-0" aria-hidden="true" strokeWidth={1.75} />
               <span>Import</span>
@@ -344,7 +344,7 @@ export function Sidebar({
               onResetStarterPack();
               if (isOpen) onClose();
             }}
-            className="w-full min-h-[44px] lg:min-h-[36px] px-3 rounded-lg border border-[var(--border-subtle)] bg-transparent hover:bg-[var(--bg-elevated)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] inline-flex items-center justify-center gap-1.5 transition-colors"
+            className="w-full min-h-[44px] lg:min-h-[32px] px-3 rounded-[10px] lg:rounded-lg border border-transparent bg-transparent hover:bg-[var(--bg-elevated)] text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] inline-flex items-center justify-center gap-1.5 transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" strokeWidth={1.75} />
             <span>Reset Data Contoh</span>

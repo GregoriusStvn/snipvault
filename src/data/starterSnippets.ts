@@ -6,7 +6,7 @@ export const STARTER_SNIPPETS: Snippet[] = [
     title: 'Git Undo Last Commit (Keep Changes)',
     language: 'Git',
     tags: ['git', 'undo', 'reset', 'commit'],
-    description: 'Soft-reset HEAD by one commit while keeping all staged changes intact.',
+    description: 'Membatalkan commit terakhir tanpa menghapus perubahan file yang sudah ditulis.',
     code: 'git reset --soft HEAD~1',
     isFavorite: true,
     copyCount: 14,
@@ -18,7 +18,7 @@ export const STARTER_SNIPPETS: Snippet[] = [
     title: 'Docker Prune Unused Containers & Images',
     language: 'Docker',
     tags: ['docker', 'cleanup', 'prune', 'disk'],
-    description: 'Remove all stopped containers, unused networks, dangling images, and build cache.',
+    description: 'Membersihkan container mati, network tak terpakai, dan dangling images sekaligus.',
     code: 'docker system prune -af --volumes',
     isFavorite: false,
     copyCount: 9,
@@ -30,7 +30,7 @@ export const STARTER_SNIPPETS: Snippet[] = [
     title: 'Fetch JSON dengan Retry & Timeout',
     language: 'JavaScript',
     tags: ['javascript', 'fetch', 'retry', 'timeout'],
-    description: 'Fetch JSON safely with AbortController timeout and automatic exponential retry.',
+    description: 'Helper dengan memanggil API dengan batas waktu dan percobaan ulang otomatis.',
     code: `async function fetchJsonWithRetry(url, retries = 3, timeoutMs = 5000) {
   for (let attempt = 0; attempt < retries; attempt++) {
     const controller = new AbortController();
@@ -57,7 +57,7 @@ export const STARTER_SNIPPETS: Snippet[] = [
     title: 'Python Virtual Environment Quick Setup',
     language: 'Python',
     tags: ['python', 'venv', 'pip', 'setup'],
-    description: 'Create, activate, and upgrade pip inside an isolated Python virtual environment.',
+    description: 'Membuat, mengaktifkan, dan memperbarui pip di dalam virtual environment terisolasi.',
     code: `python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip`,
@@ -71,7 +71,7 @@ python -m pip install --upgrade pip`,
     title: 'PostgreSQL Cek Query Aktif Paling Lambat',
     language: 'SQL',
     tags: ['sql', 'postgres', 'performance', 'debug'],
-    description: 'List active non-idle PostgreSQL queries sorted by longest running duration.',
+    description: 'Menampilkan query aktif yang berjalan paling lama di PostgreSQL untuk debugging.',
     code: `SELECT
   pid,
   now() - query_start AS duration,
@@ -91,7 +91,7 @@ LIMIT 10;`,
     title: 'Cari & Matikan Proses di Port Tertentu',
     language: 'Bash',
     tags: ['bash', 'port', 'kill', 'lsof'],
-    description: 'Find the process listening on port 3000 and force-terminate it immediately.',
+    description: 'Menghentikan paksa proses yang mengunci port lokal seperti 3000 atau 5173.',
     code: 'lsof -ti:3000 | xargs -r kill -9',
     isFavorite: true,
     copyCount: 21,

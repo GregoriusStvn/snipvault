@@ -41,8 +41,8 @@ function formatShortDate(isoString: string): string {
 }
 
 /**
- * Displays a single developer snippet card with syntax-highlighted preview,
- * 1-click copy feedback, favorite toggle, and tag filtering.
+ * Displays a single developer snippet card matching the FigCraft workbench layout:
+ * badge + boxed actions header, clean code well, clickable tags, and prominent Copy CTA.
  */
 export const SnippetCard = memo(function SnippetCard({
   snippet,
@@ -87,33 +87,42 @@ export const SnippetCard = memo(function SnippetCard({
   };
 
   return (
-    <article className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] rounded-xl p-5 flex flex-col gap-3.5 transition-colors min-w-0">
-      {/* Header Row */}
-      <div className="flex items-start justify-between gap-3 min-w-0">
-        <div className="min-w-0 flex-1 space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium border"
-              style={{
-                color: langStyle.textVar,
-                backgroundColor: langStyle.bgVar,
-                borderColor: langStyle.borderVar,
-              }}
+    <article
+      className={[
+        'bg-[var(--bg-surface)] border rounded-xl p-4 sm:p-5 flex flex-col gap-3.5 transition-colors min-w-0',
+        copied
+          ? 'border-[var(--accent)]'
+          : 'border-[var(--border-subtle)] hover:border-[var(--border-strong)]',
+      ].join(' ')}
+    >
+      {/* Card Header Row: Badge + Stats on left, Boxed Icon Actions on right */}
+      <div className="flex items-center justify-between gap-2 min-w-0">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <span
+            className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold border shrink-0"
+            style={{
+              color: langStyle.textVar,
+              backgroundColor: langStyle.bgVar,
+              borderColor: langStyle.borderVar,
+            }}
+          >
+            {snippet.language}
+          </span>
+          <span className="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
+            {snippet.copyCount}&times; disalin
+          </span>
+          {formattedDate ? (
+            <time
+              dateTime={snippet.updatedAt}
+              className="hidden sm:inline font-mono text-[11px] tabular-nums text-[var(--text-muted)]"
             >
-              {snippet.language}
-            </span>
-            <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
-              {snippet.copyCount}x disalin
-            </span>
-          </div>
-
-          <h3 className="text-[15px] sm:text-base font-semibold leading-snug tracking-[-0.01em] text-[var(--text-primary)] [overflow-wrap:anywhere]">
-            {snippet.title}
-          </h3>
+              &bull; {formattedDate}
+            </time>
+          ) : null}
         </div>
 
-        {/* Action Icon Buttons (>= 44x44 touch targets) */}
-        <div className="flex items-center gap-1 shrink-0 -mr-1.5 -mt-1.5">
+        {/* Boxed Action Icon Buttons */}
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => onToggleFavorite(snippet)}
@@ -125,14 +134,14 @@ export const SnippetCard = memo(function SnippetCard({
             }
             title={snippet.isFavorite ? 'Hapus dari favorit' : 'Tandai favorit'}
             className={[
-              'min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg transition-colors',
+              'min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-[32px] inline-flex items-center justify-center rounded-lg border transition-colors',
               snippet.isFavorite
-                ? 'text-[var(--warning)] hover:bg-[var(--bg-elevated)]'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]',
+                ? 'bg-[var(--bg-elevated)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--warning)]'
+                : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-primary)]',
             ].join(' ')}
           >
             <Star
-              className="w-4 h-4"
+              className="w-4 h-4 sm:w-[15px] sm:h-[15px]"
               aria-hidden="true"
               strokeWidth={1.75}
               fill={snippet.isFavorite ? 'currentColor' : 'none'}
@@ -144,9 +153,9 @@ export const SnippetCard = memo(function SnippetCard({
             onClick={() => onEdit(snippet)}
             aria-label={`Edit snippet ${snippet.title}`}
             title="Edit snippet"
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
+            className="min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-[32px] inline-flex items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
-            <Pencil className="w-4 h-4" aria-hidden="true" strokeWidth={1.75} />
+            <Pencil className="w-4 h-4 sm:w-[15px] sm:h-[15px]" aria-hidden="true" strokeWidth={1.75} />
           </button>
 
           <button
@@ -154,52 +163,28 @@ export const SnippetCard = memo(function SnippetCard({
             onClick={() => onDelete(snippet)}
             aria-label={`Hapus snippet ${snippet.title}`}
             title="Hapus snippet"
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--danger)] hover:bg-[var(--danger-soft)] transition-colors"
+            className="min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-[32px] inline-flex items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--danger)] hover:bg-[var(--danger-soft)] text-[var(--danger)] transition-colors"
           >
-            <Trash2 className="w-4 h-4" aria-hidden="true" strokeWidth={1.75} />
+            <Trash2 className="w-4 h-4 sm:w-[15px] sm:h-[15px]" aria-hidden="true" strokeWidth={1.75} />
           </button>
         </div>
       </div>
 
-      {/* Optional 2-line Description */}
-      {snippet.description ? (
-        <p className="text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-2">
-          {snippet.description}
-        </p>
-      ) : null}
+      {/* Title & Optional Description */}
+      <div className="space-y-1 min-w-0">
+        <h3 className="text-[15px] sm:text-base font-bold leading-snug tracking-[-0.01em] text-[var(--text-primary)] [overflow-wrap:anywhere]">
+          {snippet.title}
+        </h3>
+        {snippet.description ? (
+          <p className="text-[13px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
+            {snippet.description}
+          </p>
+        ) : null}
+      </div>
 
-      {/* High-Contrast Code Preview Panel */}
-      <div className="relative rounded-lg bg-[var(--bg-code)] border border-[var(--border-subtle)] min-w-0">
-        <div className="flex items-center justify-between gap-2 px-3 py-1.5 border-b border-[var(--border-subtle)]">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-            {snippet.language}
-          </span>
-          <button
-            type="button"
-            onClick={handleCopyClick}
-            aria-label={copied ? `Kode ${snippet.title} disalin` : `Salin kode ${snippet.title}`}
-            className={[
-              'min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-0 px-2.5 rounded-md text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors active:scale-[0.98]',
-              copied
-                ? 'bg-[var(--accent-soft)] text-[var(--success)] border border-[var(--accent)]'
-                : 'bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] text-[var(--text-primary)] border border-[var(--border-subtle)]',
-            ].join(' ')}
-          >
-            {copied ? (
-              <>
-                <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" strokeWidth={2} />
-                <span>Copied!</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" strokeWidth={1.75} />
-                <span>Copy</span>
-              </>
-            )}
-          </button>
-        </div>
-
-        <pre className="sv-scrollbar overflow-x-auto overflow-y-auto max-h-60 p-3.5 font-mono text-[13px] leading-[1.6] text-[var(--text-primary)]">
+      {/* High-Contrast Code Well */}
+      <div className="rounded-lg bg-[var(--bg-code)] border border-[var(--border-subtle)] min-w-0">
+        <pre className="sv-scrollbar overflow-x-auto overflow-y-auto max-h-56 p-3.5 font-mono text-[12.5px] leading-[1.6] text-[var(--text-primary)]">
           <code>
             {tokens.map((token, index) => {
               const color = TOKEN_COLOR_MAP[token.type];
@@ -217,8 +202,8 @@ export const SnippetCard = memo(function SnippetCard({
         </pre>
       </div>
 
-      {/* Footer Row: Clickable Tags + Updated Date */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 mt-auto">
+      {/* Footer Row: Clickable Tags + Prominent Copy CTA */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 pt-0.5 mt-auto">
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
           {visibleTags.map((tag) => {
             const isTagActive = activeTag === tag;
@@ -229,9 +214,9 @@ export const SnippetCard = memo(function SnippetCard({
                 onClick={() => onTagClick(tag)}
                 aria-pressed={isTagActive}
                 className={[
-                  'inline-flex items-center px-2 py-1 min-h-[28px] rounded-md font-mono text-xs transition-colors border',
+                  'inline-flex items-center px-2 py-1 min-h-[28px] rounded-md font-mono text-[11px] transition-colors border',
                   isTagActive
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)] font-medium'
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)] font-bold'
                     : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]',
                 ].join(' ')}
               >
@@ -240,20 +225,35 @@ export const SnippetCard = memo(function SnippetCard({
             );
           })}
           {overflowTagCount > 0 ? (
-            <span className="inline-flex items-center px-2 py-1 min-h-[28px] rounded-md font-mono text-xs bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
+            <span className="inline-flex items-center px-2 py-1 min-h-[28px] rounded-md font-mono text-[11px] bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
               +{overflowTagCount}
             </span>
           ) : null}
         </div>
 
-        {formattedDate ? (
-          <time
-            dateTime={snippet.updatedAt}
-            className="font-mono text-[11px] tabular-nums text-[var(--text-muted)] shrink-0"
-          >
-            {formattedDate}
-          </time>
-        ) : null}
+        <button
+          type="button"
+          onClick={handleCopyClick}
+          aria-label={copied ? `Kode ${snippet.title} disalin` : `Salin kode ${snippet.title}`}
+          className={[
+            'min-h-[44px] sm:min-h-[36px] px-3.5 rounded-lg text-xs sm:text-[13px] font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors active:scale-[0.98] border',
+            copied
+              ? 'bg-[var(--accent)] text-[var(--text-on-accent)] border-[var(--accent)]'
+              : 'bg-[var(--bg-surface)] dark:bg-[var(--bg-elevated)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-primary)]',
+          ].join(' ')}
+        >
+          {copied ? (
+            <>
+              <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" strokeWidth={2.5} />
+              <span>Copied!</span>
+            </>
+          ) : (
+            <>
+              <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" strokeWidth={1.9} />
+              <span>Copy</span>
+            </>
+          )}
+        </button>
       </div>
     </article>
   );

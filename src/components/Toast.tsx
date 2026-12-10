@@ -49,6 +49,13 @@ function SingleToast({ toast, onDismiss }: SingleToastProps) {
   const IconComponent =
     toast.type === 'error' ? AlertCircle : toast.type === 'success' ? CheckCircle2 : Info;
 
+  const borderColor =
+    toast.type === 'error'
+      ? 'border-[var(--danger)]'
+      : toast.type === 'success'
+        ? 'border-[var(--accent)]'
+        : 'border-[var(--border-strong)]';
+
   return (
     <div
       role={toast.type === 'error' ? 'alert' : 'status'}
@@ -56,7 +63,7 @@ function SingleToast({ toast, onDismiss }: SingleToastProps) {
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
-      className="pointer-events-auto flex items-center gap-3 w-[min(calc(100vw-2rem),22rem)] px-3.5 py-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-xl text-sm text-[var(--text-primary)]"
+      className={`pointer-events-auto flex items-center gap-3 w-[min(calc(100vw-2rem),22rem)] px-4 py-3 rounded-xl bg-[var(--bg-surface)] dark:bg-[var(--bg-elevated)] border ${borderColor} shadow-xl text-[13px] font-medium text-[var(--text-primary)]`}
     >
       <IconComponent className={`w-4 h-4 shrink-0 ${iconColor}`} aria-hidden="true" strokeWidth={2} />
       <p className="flex-1 min-w-0 text-sm leading-snug">{toast.message}</p>
